@@ -8,12 +8,17 @@ from tributary.sources import BaseSource, Source, available_sources, get_source
 from tributary.sources.fake import FakeSource
 from tributary.store import SCHEMA, ReadingStore
 
-# Pytest finds files named test_*.py and functions named test_*. A plain assert is all you need, and pytest shows a detailed failure message if it is false.
-# @pytest.fixture marks a function that supplies setup. Any test with a parameter named store automatically receives a fresh ReadingStore, so tests cannot pollute each other.
-# isinstance(x, Source) tests the Protocol, and issubclass(FakeSource, BaseSource) tests real inheritance. Having both shows the difference between the two ideas.
+# Pytest finds files named test_*.py and functions named test_*. A plain assert is all you need, and pytest 
+# shows a detailed failure message if it is false.
+# @pytest.fixture marks a function that supplies setup. Any test with a parameter named store automatically
+#  receives a fresh ReadingStore, so tests cannot pollute each other.
+# isinstance(x, Source) tests the Protocol, and issubclass(FakeSource, BaseSource) tests real inheritance.
+#  Having both shows the difference between the two ideas.
 # list(...) forces a generator to produce everything so you can index and count it.
 # with pytest.raises(SomeError): passes only if the block raises that error, which is how you test failure paths.
-# The last test defines a child class inside the test, overriding fetch_raw to return a bad date. It proves that errors from parse get wrapped as ParseError. The type: ignore comment silences mypy because we skipped the full signature for brevity, and you can replace it with the proper Iterator[RawRecord] annotation as an exercise.
+# The last test defines a child class inside the test, overriding fetch_raw to return a bad date. It proves 
+# that errors from parse get wrapped as ParseError. The type: ignore comment silences mypy because we skipped 
+# the full signature for brevity, and you can replace it with the proper Iterator[RawRecord] annotation as an exercise.
 
 EPOCH = datetime(2026, 1, 1, tzinfo=UTC)
 
