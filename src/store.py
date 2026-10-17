@@ -2,7 +2,7 @@ import sqlite3
 from collections.abc import Iterable
 from typing import Self
 
-from tributary.models import Reading
+from estuary.models import Reading
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS readings (

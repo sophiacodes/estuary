@@ -3,10 +3,10 @@ from datetime import UTC, datetime
 
 import pytest
 
-from tributary.errors import ParseError, UnknownSourceError
-from tributary.sources import BaseSource, Source, available_sources, get_source
-from tributary.sources.fake import FakeSource
-from tributary.store import SCHEMA, ReadingStore
+from estuary.errors import ParseError, UnknownSourceError
+from estuary.sources import BaseSource, Source, available_sources, get_source
+from estuary.sources.fake import FakeSource
+from estuary.store import SCHEMA, ReadingStore
 
 # Pytest finds files named test_*.py and functions named test_*. A plain assert is all you need, and pytest 
 # shows a detailed failure message if it is false.
