@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import UTC, datetime
 
 
 @dataclass(frozen=True, slots=True)
@@ -10,5 +10,6 @@ class Reading:
     value: float
 
     def __post_init__(self) -> None:
-        if self.timestamp.tzinfo is None:
-            raise ValueError("timestamp must be timezone aware")
+        if self.timestamp.utcoffset() is None:
+            raise ValueError(f"timestamp must be timezone aware: {self.timestamp!r}")
+        object.__setattr__(self, "timestamp", self.timestamp.astimezone(UTC))
