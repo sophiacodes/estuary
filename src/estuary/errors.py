@@ -6,3 +6,6 @@ class ParseError(EstuaryError):
 
 class UnknownSourceError(EstuaryError):
     """Someone asked for a source name that is not registered."""
+
+class ConfigError(EstuaryError):
+    """Raised when required configuration is missing or invalid."""

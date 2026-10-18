@@ -1,0 +1,25 @@
+info:
+  name: Oura (Server-side Flow)
+  type: folder
+  seq: 1
+
+request:
+  auth:
+    type: oauth2
+    flow: authorization_code
+    authorizationUrl: https://developer.ouraring.com/authorize
+    accessTokenUrl: https://api.ouraring.com/oauth/token
+    callbackUrl: "{{callback_url}}"
+    credentials:
+      clientId: "{{client_id}}"
+      clientSecret: "{{client_secret}}"
+      placement: body
+    scope: email personal daily heartrate tag workout session spo2 ring_configuration stress heart_health
+    pkce: {}
+    tokenConfig:
+      id: credentials
+      placement:
+        header: Bearer
+      source: access_token
+    settings:
+      autoFetchToken: true

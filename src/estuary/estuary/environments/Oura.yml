@@ -1,0 +1,14 @@
+name: Oura
+variables:
+  - name: client_id
+    value: 5bd45f0e-1689-4221-9752-b578f07e17e9
+    description: ""
+  - name: callback_url
+    value: http://localhost
+    description: ""
+  - secret: true
+    name: client_secret
+    description: ""
+  - name: base_api
+    value: https://api.ouraring.com
+    description: ""
