@@ -4,10 +4,10 @@ from datetime import UTC, datetime, timedelta, timezone
 import pytest
 
 from estuary.errors import ParseError, UnknownSourceError
+from estuary.models import Reading
 from estuary.sources import BaseSource, Source, available_sources, get_source
 from estuary.sources.fake import FakeSource
 from estuary.store import SCHEMA, ReadingStore
-from estuary.models import Reading
 
 EPOCH = datetime(2026, 1, 1, tzinfo=UTC)
 
