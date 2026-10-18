@@ -25,6 +25,8 @@ select = ["E", "F", "I", "UP", "B", "SIM"]
 [tool.mypy]
 strict = true
 python_version = "3.14"
+mypy_path = "src"
+explicit_package_bases = true
 files = ["src", "tests"]
 
 [tool.pytest.ini_options]

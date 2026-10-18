@@ -19,6 +19,10 @@ class BaseSource(ABC):
     name: str
 
     @abstractmethod
+    def fetch_raw(self, since: datetime) -> Iterator[RawRecord]:
+        """Yield raw records from the underlying system."""
+
+    @abstractmethod
     def parse(self, raw: RawRecord)-> Reading:
         """Convert one raw record into a Reading."""
 
