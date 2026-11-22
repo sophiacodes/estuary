@@ -1,12 +1,12 @@
 from abc import ABC, abstractmethod
 from collections.abc import Iterator
 from datetime import datetime
-from typing import Any, Protocol, runtime_checkable
+from typing import Any, Protocol, TypeAlias, runtime_checkable
 
 from estuary.errors import ParseError
 from estuary.models import Reading
 
-type RawRecord = dict[str, Any]
+RawRecord: TypeAlias = dict[str, Any]
 
 @runtime_checkable
 class Source(Protocol): 

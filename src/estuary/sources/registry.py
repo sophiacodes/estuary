@@ -1,9 +1,13 @@
+from typing import TypeVar
+
 from estuary.errors import UnknownSourceError
 from estuary.sources.base import BaseSource
 
 _REGISTRY: dict[str, type[BaseSource]] = {}
 
-def register[T: BaseSource](cls: type[T]) -> type[T]:
+T = TypeVar("T", bound=BaseSource)
+
+def register(cls: type[T]) -> type[T]:
     _REGISTRY[cls.name] = cls
     return cls
 
