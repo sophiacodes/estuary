@@ -1,0 +1,50 @@
+{
+  "data": [
+    {
+      "id": "00000000-0000-4000-8000-000000000011",
+      "contributors": {
+        "deep_sleep": 90,
+        "efficiency": 92,
+        "latency": 88,
+        "rem_sleep": 91,
+        "restfulness": 85,
+        "timing": 100,
+        "total_sleep": 86
+      },
+      "day": "2026-11-22",
+      "score": 90,
+      "timestamp": "2026-11-22T00:00:00.000+00:00"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000012",
+      "contributors": {
+        "deep_sleep": 80,
+        "efficiency": 90,
+        "latency": 82,
+        "rem_sleep": 92,
+        "restfulness": 74,
+        "timing": 100,
+        "total_sleep": 88
+      },
+      "day": "2026-11-23",
+      "score": 82,
+      "timestamp": "2026-11-23T00:00:00.000+00:00"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000013",
+      "contributors": {
+        "deep_sleep": 55,
+        "efficiency": 80,
+        "latency": 75,
+        "rem_sleep": 60,
+        "restfulness": 65,
+        "timing": 95,
+        "total_sleep": 58
+      },
+      "day": "2026-11-24",
+      "score": 68,
+      "timestamp": "2026-11-24T00:00:00.000+00:00"
+    }
+  ],
+  "next_token": null
+}

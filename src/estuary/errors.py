@@ -9,3 +9,6 @@ class UnknownSourceError(EstuaryError):
 
 class ConfigError(EstuaryError):
     """Raised when required configuration is missing or invalid."""
+
+class FetchError(EstuaryError):
+    """Raised when a source cannot fetch data after all retries."""

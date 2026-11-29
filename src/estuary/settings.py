@@ -9,7 +9,7 @@ from pathlib import Path
 
 from estuary.errors import ConfigError
 
-REQUIRED = ("OURA_CLIENT_ID", "OURA_CLIENT_SECRET")
+REQUIRED = ("OURA_ACCESS_TOKEN",)
 
 
 def load_env_file(path: Path) -> None:
@@ -26,8 +26,9 @@ def load_env_file(path: Path) -> None:
 
 @dataclass(frozen=True)
 class Settings:
-    oura_client_id: str
-    oura_client_secret: str = field(repr=False)
+    oura_access_token: str = field(repr=False)
+    oura_client_id: str | None = None
+    oura_client_secret: str | None = field(default=None, repr=False)
     database_path: Path = Path("estuary.db")
 
     @classmethod
@@ -37,8 +38,9 @@ class Settings:
         if missing:
             raise ConfigError(f"Missing required settings: {', '.join(missing)}")
         return cls(
-            oura_client_id=source["OURA_CLIENT_ID"],
-            oura_client_secret=source["OURA_CLIENT_SECRET"],
+            oura_access_token=source["OURA_ACCESS_TOKEN"],
+            oura_client_id=source.get("OURA_CLIENT_ID") or None,
+            oura_client_secret=source.get("OURA_CLIENT_SECRET") or None,
             database_path=Path(source.get("ESTUARY_DB_PATH", "estuary.db")),
         )
 
