@@ -4,3 +4,11 @@ __pycache__/
 .ruff_cache/
 .pytest_cache/
 .env
+
+# SQLite databases and their side files
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
